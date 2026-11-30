@@ -1,20 +1,23 @@
-import { productos } from "../data/productos";
+import axios from "axios";
 
-export function obtenerProductos() {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(productos), 300);
-  });
+const API_URL = "http://localhost:8080/api/productos";
+
+export async function obtenerProductos() {
+
+  console.log("CONSULTANDO API SPRING");
+
+  const respuesta = await axios.get(API_URL);
+
+  return respuesta.data;
 }
 
-export function obtenerProductoPorId(id) {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      const producto = productos.find((p) => p.id === id);
-      if (producto) {
-        resolve(producto);
-      } else {
-        reject(new Error("Producto no encontrado"));
-      }
-    }, 300);
-  });
+export async function obtenerProductoPorId(codigo) {
+
+  console.log("CONSULTANDO PRODUCTO", codigo);
+
+  const respuesta = await axios.get(
+    `${API_URL}/${codigo}`
+  );
+
+  return respuesta.data;
 }

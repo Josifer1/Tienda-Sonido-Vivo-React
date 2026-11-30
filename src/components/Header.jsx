@@ -1,8 +1,11 @@
 import { Link, NavLink } from "react-router";
 import { useCarrito } from "../hooks/useCarrito";
+import { cerrarSesion } from "../utils/auth";
 
 export function Header(){
 
+    const rol = localStorage.getItem("rol");
+    const nombre = localStorage.getItem("nombre");
     const{ totalItems } = useCarrito();
 
     return(
@@ -17,10 +20,42 @@ export function Header(){
                     <li><NavLink to="/contacto">Contacto</NavLink></li>
                 </ul>
             </nav>
-            <div className="header-acciones">
-                <NavLink to="/login">Iniciar Sesión</NavLink>
-                <NavLink to="/registro">Registrarse</NavLink>
-                <NavLink to="/carrito" className="carrito-link">Carrito ({totalItems})</NavLink>
+           <div className="header-acciones">
+              {nombre ? (<>
+            <span className="usuario-logueado">
+                Hola {nombre} ({rol})
+            </span>
+            {rol === "ADMINISTRADOR" && (
+                <NavLink to="/admin">
+                    Administración
+                </NavLink>
+            )}
+            <button
+                onClick={() => {
+                    cerrarSesion();
+                    window.location.href = "/login";
+                }}
+            >
+                Cerrar sesión
+            </button>
+                </>
+            ) : (
+                <>
+                    <NavLink to="/login">
+                        Iniciar Sesión
+                    </NavLink>
+
+                    <NavLink to="/registro">
+                        Registrarse
+                    </NavLink>
+                </>
+            )}
+            <NavLink
+                to="/carrito"
+                className="carrito-link"
+            >
+                Carrito ({totalItems})
+            </NavLink>
             </div>
         </header>
     );
