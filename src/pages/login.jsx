@@ -3,17 +3,66 @@ import { useState } from 'react';
 import { Campo } from '../components/Campo';
 import { useFormulario } from '../hooks/useFormulario';
 import { validarLogin } from '../utils/validaciones';
+import { useNavigate } from "react-router";
+import { login } from "../services/authService";
 
 const VALORES_INICIALES = { correo: "", password: "" };
 
 export function Login() {
+
   const [mensaje, setMensaje] = useState({ texto: "", exito: false });
+
+  const navigate = useNavigate();
+
   const { valores, errores, manejarCambio, manejarBlur, enviar } =
     useFormulario(VALORES_INICIALES, validarLogin);
 
-  const iniciarSesion = () => {
-    setMensaje({ texto: "¡Inicio de sesión exitoso!", exito: true });
-  };
+  const iniciarSesion = async () => {
+
+  try {
+
+    const respuesta = await login({
+      correo: valores.correo,
+      contrasena: valores.password
+    });
+
+    localStorage.setItem(
+      "token",
+      respuesta.token
+    );
+
+    localStorage.setItem(
+      "rol",
+      respuesta.rol
+    );
+
+    localStorage.setItem(
+      "nombre",
+      respuesta.nombre
+    );
+
+    localStorage.setItem(
+      "correo",
+      respuesta.correo
+    );
+
+    setMensaje({
+      texto: "¡Inicio de sesión exitoso!",
+      exito: true
+    });
+
+    window.location.href = "/";
+
+  } catch {
+
+    setMensaje({
+      texto: "Correo o contraseña incorrectos.",
+      exito: false
+    });
+
+  }
+
+};
 
   const avisarErrores = () => {
     setMensaje({ texto: "Correo o contraseña inválidos. Revisa los campos.", exito: false });

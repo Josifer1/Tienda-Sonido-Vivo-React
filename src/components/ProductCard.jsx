@@ -8,9 +8,7 @@ export function ProductCard({ producto, onAgregar = () => {} }) {
       <h3>{producto.nombre}</h3>
       <p className="brand">{producto.marca} {producto.modelo}</p>
       <p className="price">{formatearPrecio(producto.precio)}</p>
-      <Link to={`/detalle-producto/${producto.id}`} className="btn-secondary">
-        Ver detalle
-      </Link>
+      <Link to={`/detalle-producto/${producto.codigo}`} className="btn-secondary">Ver detalle</Link>
       <button className="btn-add-article" onClick={() => onAgregar(producto)}>
         Añadir
       </button>

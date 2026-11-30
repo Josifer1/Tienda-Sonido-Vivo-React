@@ -7,6 +7,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/setupTests.js',
+    plugins: [react()],
+    base: 'hhttps://github.com/Josifer1/Tienda-Sonido-Vivo-React.git',
     css: false,
     coverage: {
       provider: 'v8',

@@ -16,6 +16,8 @@ import { Registro } from './pages/registro.jsx'
 import { Detalle_Producto } from './pages/detalle-producto.jsx'
 import { CarritoProvider } from './context/CarritoProvider.jsx'
 import { Carrito } from './pages/carrito.jsx'
+import { Admin } from './pages/Admin.jsx';
+import { RutaProtegida } from './components/RutaProtegida.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -24,8 +26,9 @@ createRoot(document.getElementById('root')).render(
         <Header />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/admin" element={<RutaProtegida rolPermitido="ADMINISTRADOR"><Admin /></RutaProtegida>}/>
           <Route path="/productos" element={<Productos />} />
-          <Route path="/detalle-producto/:id" element={<Detalle_Producto />} />
+          <Route path="/detalle-producto/:codigo" element={<Detalle_Producto />}/>
           <Route path="/nosotros" element={<Nosotros />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/detalle-blog-1" element={<Detalle_Blog_1 />} />

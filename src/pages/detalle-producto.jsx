@@ -6,17 +6,17 @@ import { useCarrito } from "../hooks/useCarrito";
 
 export function Detalle_Producto() {
   const {agregarProducto} = useCarrito();
-  const { id } = useParams();
+  const { codigo } = useParams();
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    obtenerProductoPorId(id)
+    obtenerProductoPorId(codigo)
       .then(setProducto)
       .catch((e) => setError(e.message))
       .finally(() => setCargando(false));
-  }, [id]);
+  }, [codigo]);
 
   if (cargando) {
     return <main><p className="mensaje-estado">Cargando producto...</p></main>;

@@ -3,6 +3,8 @@ import { Campo } from "../components/Campo";
 import {useFormulario} from "../hooks/useFormulario"
 import { validarRegistro } from "../utils/validaciones";
 import { regionesComunas, obtenerComunas} from "../data/regiones" 
+import { registrarUsuario } from "../services/usuariosService";
+import { useNavigate } from "react-router";
 
 const VALORES_INICIALES = {
   run: "",
@@ -18,6 +20,7 @@ const VALORES_INICIALES = {
 
 export function Registro() {
   const [mensaje, setMensaje] = useState({ texto: "", exito: false });
+  const navigate = useNavigate();
   const { valores, errores, manejarCambio, manejarBlur, establecerValor, enviar, reiniciar } =
     useFormulario(VALORES_INICIALES, validarRegistro);
 
@@ -26,10 +29,50 @@ export function Registro() {
     establecerValor("comuna", "");
   };
 
-  const registrar = () => {
-    setMensaje({ texto: "¡Registro exitoso! Bienvenido/a a Sonido Vivo.", exito: true });
+  const registrar = async () => {
+
+  try {
+
+    await registrarUsuario({
+
+      run: valores.run,
+      nombre: valores.nombre,
+      apellidos: valores.apellidos,
+
+      correo: valores.correo,
+
+      contrasena: valores.password,
+
+      region: valores.region,
+      comuna: valores.comuna,
+      direccion: valores.direccion,
+
+      rol: "CLIENTE"
+    });
+
+    setMensaje({
+      texto: "¡Registro exitoso!",
+      exito: true
+    });
+
     reiniciar();
-  };
+
+    setTimeout(() => {
+    window.location.href = "/login";
+    }, 1500);
+
+  } catch (error) {
+
+    setMensaje({
+      texto: "No fue posible registrar el usuario.",
+      exito: false
+    });
+
+    console.error(error);
+
+  }
+
+};
 
   const avisarErrores = () => {
     setMensaje({ texto: "Por favor corrige los errores marcados antes de continuar.", exito: false });
